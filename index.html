@@ -1,812 +1,624 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-theme="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="referrer" content="no-referrer">
-    <title>CS2 CYBERHUB</title>
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-        }
-
-        body {
-            background-color: #0b0f19;
-            background-image: linear-gradient(rgba(11, 15, 25, 0.65), rgba(11, 15, 25, 0.85)), url("https://i.ytimg.com/vi/3bCj7XWvdsQ/maxresdefault.jpg");
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
-            background-attachment: fixed;
-            color: #fff;
-            display: flex;
-            justify-content: center;
-            align-items: flex-start;
-            padding: 20px 10px;
-            min-height: 100vh;
-            transition: background-color 0.3s ease, color 0.3s ease;
-        }
-
-        @media (max-width: 767px) {
-            body {
-                background-image: linear-gradient(rgba(11, 15, 25, 0.65), rgba(11, 15, 25, 0.85)), url("https://pic.rtbcdn.ru/video/2025-07-18/ac/74/ac7421528283e1aeee43fa96c756ca98.jpg");
-            }
-        }
-
-        body.light-theme {
-            background-color: #cbd5e1;
-            background-image: linear-gradient(rgba(241, 245, 249, 0.5), rgba(203, 213, 225, 0.6)), url("https://i.ytimg.com/vi/3bCj7XWvdsQ/maxresdefault.jpg");
-            color: #0f172a;
-        }
-
-        @media (max-width: 767px) {
-            body.light-theme {
-                background-image: linear-gradient(rgba(241, 245, 249, 0.5), rgba(203, 213, 225, 0.6)), url("https://pic.rtbcdn.ru/video/2025-07-18/ac/74/ac7421528283e1aeee43fa96c756ca98.jpg");
-            }
-        }
-
-        .container {
-            width: 100%;
-            max-width: 450px;
-            background: transparent;
-            padding: 10px;
-        }
-
-        .theme-toggle {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            margin: 0 auto 20px auto;
-            padding: 8px 18px;
-            background: rgba(15, 23, 42, 0.75);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid #f97316;
-            border-radius: 20px;
-            color: #fff;
-            font-size: 12px;
-            font-weight: 800;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            text-transform: uppercase;
-        }
-
-        .theme-toggle:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(249, 115, 22, 0.4);
-        }
-
-        body.light-theme .theme-toggle {
-            background: rgba(255, 255, 255, 0.55);
-            color: #0f172a;
-            border-color: #ea580c;
-        }
-
-        .header {
-            text-align: center;
-            margin-bottom: 25px;
-        }
-
-        .header h1 {
-            font-size: 28px;
-            font-weight: 900;
-            color: #fff;
-            margin-bottom: 6px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            transition: color 0.3s;
-            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
-        }
-
-        body.light-theme .header h1 {
-            color: #0f172a;
-            text-shadow: 0 1px 4px rgba(255, 255, 255, 0.8);
-        }
-
-        .header h1 span {
-            color: #f97316;
-        }
-
-        .header p {
-            font-size: 13px;
-            color: #e2e8f0;
-            font-weight: 600;
-            transition: color 0.3s;
-            text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8);
-        }
-
-        body.light-theme .header p {
-            color: #1e293b;
-            text-shadow: 0 1px 4px rgba(255, 255, 255, 0.8);
-        }
-
-        .section-title {
-            font-size: 14px;
-            font-weight: 800;
-            color: #f97316;
-            margin: 25px 0 12px 0;
-            padding-bottom: 6px;
-            border-bottom: 2px solid #f97316;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
-        }
-
-        body.light-theme .section-title {
-            color: #ea580c;
-            border-bottom-color: #ea580c;
-            text-shadow: none;
-        }
-
-        .card {
-            background: rgba(15, 23, 42, 0.7);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border-radius: 14px;
-            padding: 16px;
-            margin-bottom: 16px;
-            border: 1px solid rgba(249, 115, 22, 0.4);
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
-            transition: all 0.3s ease;
-        }
-
-        body.light-theme .card {
-            background: rgba(255, 255, 255, 0.45);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border-color: rgba(234, 88, 12, 0.35);
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
-            color: #0f172a;
-        }
-
-        .card img {
-            width: 100%;
-            height: 220px;
-            object-fit: cover;
-            border-radius: 10px;
-            margin-bottom: 12px;
-            border: 1px solid #f97316;
-        }
-
-        .card h2 {
-            font-size: 18px;
-            color: #fff;
-            margin-bottom: 8px;
-            font-weight: 800;
-            transition: color 0.3s;
-        }
-
-        body.light-theme .card h2 {
-            color: #0f172a;
-        }
-
-        .card p, .card ul {
-            font-size: 13px;
-            color: #f1f5f9;
-            line-height: 1.5;
-            margin-bottom: 10px;
-            transition: color 0.3s;
-        }
-
-        body.light-theme .card p, body.light-theme .card ul {
-            color: #0f172a;
-            font-weight: 500;
-        }
-
-        .player-desc {
-            font-size: 12px;
-            color: #cbd5e1;
-            margin-bottom: 12px;
-            font-style: italic;
-            line-height: 1.4;
-        }
-
-        body.light-theme .player-desc {
-            color: #334155;
-        }
-
-        .card ul {
-            padding-left: 18px;
-        }
-
-        .card ul li {
-            margin-bottom: 4px;
-        }
-
-        .badge {
-            display: inline-block;
-            padding: 4px 10px;
-            background: #f97316;
-            color: #fff;
-            border-radius: 6px;
-            font-size: 11px;
-            font-weight: 800;
-            margin-bottom: 8px;
-            text-transform: uppercase;
-        }
-
-        .badge.legend {
-            background: linear-gradient(45deg, #f59e0b, #ef4444);
-            box-shadow: 0 2px 8px rgba(245, 158, 11, 0.5);
-        }
-
-        .accordion-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            cursor: pointer;
-            user-select: none;
-        }
-
-        .accordion-header h2 {
-            margin-bottom: 0;
-        }
-
-        .accordion-icon {
-            font-size: 16px;
-            color: #f97316;
-            transition: transform 0.3s ease;
-        }
-
-        .accordion-header.active .accordion-icon {
-            transform: rotate(180deg);
-        }
-
-        .accordion-content {
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height 0.4s cubic-bezier(0, 1, 0, 1);
-        }
-
-        .accordion-content.active {
-            max-height: 1000px;
-            transition: max-height 0.4s ease-in-out;
-            margin-top: 12px;
-            padding-top: 12px;
-            border-top: 1px solid rgba(249, 115, 22, 0.3);
-        }
-
-        .price-list {
-            list-style: none !important;
-            padding-left: 0 !important;
-        }
-
-        .price-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 10px 0;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
-            font-size: 13px;
-            font-weight: 600;
-        }
-
-        body.light-theme .price-item {
-            border-bottom-color: rgba(0, 0, 0, 0.15);
-        }
-
-        .price-item:last-child {
-            border-bottom: none;
-        }
-
-        .price-tag {
-            color: #f97316;
-            font-weight: 800;
-            background: rgba(249, 115, 22, 0.2);
-            padding: 6px 12px;
-            border-radius: 6px;
-            border: 1px solid rgba(249, 115, 22, 0.5);
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-
-        .price-tag:hover {
-            background: #f97316;
-            color: #fff;
-        }
-
-        .code-box {
-            background: rgba(15, 23, 42, 0.85);
-            color: #f97316;
-            padding: 10px;
-            border-radius: 8px;
-            font-family: monospace;
-            font-size: 13px;
-            word-break: break-all;
-            margin-bottom: 10px;
-            border: 1px solid rgba(249, 115, 22, 0.5);
-            text-align: center;
-            font-weight: 700;
-            transition: all 0.3s;
-        }
-
-        body.light-theme .code-box {
-            background: rgba(255, 255, 255, 0.6);
-            color: #ea580c;
-            border-color: rgba(234, 88, 12, 0.5);
-        }
-
-        .payment-list {
-            list-style: none !important;
-            padding-left: 0 !important;
-            margin-bottom: 12px;
-        }
-
-        .payment-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 8px 0;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-            font-size: 13px;
-        }
-
-        body.light-theme .payment-row {
-            border-bottom-color: rgba(0, 0, 0, 0.1);
-        }
-
-        .payment-row:last-child {
-            border-bottom: none;
-        }
-
-        .payment-val {
-            font-weight: 800;
-            color: #f97316;
-        }
-
-        body.light-theme .payment-val {
-            color: #ea580c;
-        }
-
-        .copy-btn {
-            background: rgba(249, 115, 22, 0.2);
-            border: 1px solid #f97316;
-            color: #fff;
-            padding: 4px 8px;
-            border-radius: 6px;
-            font-size: 11px;
-            font-weight: 700;
-            cursor: pointer;
-            margin-left: 8px;
-            transition: all 0.2s;
-        }
-
-        .copy-btn:hover {
-            background: #f97316;
-            color: #fff;
-        }
-
-        body.light-theme .copy-btn {
-            background: rgba(234, 88, 12, 0.15);
-            border-color: #ea580c;
-            color: #0f172a;
-        }
-
-        .sum-buttons {
-            display: flex;
-            gap: 6px;
-            flex-wrap: wrap;
-            margin: 10px 0;
-        }
-
-        .sum-btn {
-            flex: 1;
-            min-width: 70px;
-            padding: 8px 4px;
-            background: rgba(15, 23, 42, 0.8);
-            border: 1px solid rgba(249, 115, 22, 0.5);
-            color: #fff;
-            border-radius: 6px;
-            font-size: 12px;
-            font-weight: 700;
-            cursor: pointer;
-            text-align: center;
-            transition: all 0.2s;
-        }
-
-        .sum-btn:hover {
-            background: #f97316;
-            border-color: #f97316;
-            color: #fff;
-        }
-
-        .input-group {
-            margin-bottom: 10px;
-        }
-
-        .input-group label {
-            display: block;
-            font-size: 11px;
-            font-weight: 700;
-            margin-bottom: 4px;
-            color: #e2e8f0;
-            text-transform: uppercase;
-        }
-
-        body.light-theme .input-group label {
-            color: #0f172a;
-        }
-
-        .custom-input {
-            width: 100%;
-            padding: 10px;
-            background: rgba(15, 23, 42, 0.8);
-            border: 1px solid rgba(249, 115, 22, 0.5);
-            border-radius: 8px;
-            color: #fff;
-            font-size: 13px;
-            font-weight: 600;
-            outline: none;
-            transition: all 0.2s;
-        }
-
-        body.light-theme .custom-input {
-            background: rgba(255, 255, 255, 0.8);
-            color: #0f172a;
-            border-color: rgba(234, 88, 12, 0.5);
-        }
-
-        .btn {
-            display: block;
-            width: 100%;
-            padding: 12px 0;
-            background: #f97316;
-            color: #fff;
-            text-decoration: none;
-            font-weight: 800;
-            font-size: 13px;
-            border-radius: 8px;
-            text-align: center;
-            text-transform: uppercase;
-            border: none;
-            transition: all 0.2s;
-            margin-bottom: 8px;
-            box-shadow: 0 4px 12px rgba(249, 115, 22, 0.3);
-            cursor: pointer;
-        }
-
-        .btn:hover {
-            background: #ea580c;
-            transform: translateY(-2px);
-        }
-
-        .btn-yt {
-            background: #dc2626;
-            color: #fff;
-            box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3);
-        }
-
-        .btn-yt:hover {
-            background: #b91c1c;
-        }
-
-        .btn-ymoney {
-            background: #8b5cf6;
-            color: #fff;
-            box-shadow: 0 4px 12px rgba(139, 92, 246, 0.3);
-        }
-
-        .btn-ymoney:hover {
-            background: #7c3aed;
-        }
-
-        .btn-ckassa {
-            background: #2563eb;
-            color: #fff;
-            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
-        }
-
-        .contact-link {
-            color: #f97316;
-            text-decoration: none;
-            font-weight: 800;
-        }
-
-        .footer {
-            text-align: center;
-            font-size: 12px;
-            color: #e2e8f0;
-            margin-top: 25px;
-            border-top: 1px solid rgba(249, 115, 22, 0.4);
-            padding-top: 20px;
-            line-height: 1.6;
-            font-weight: 600;
-        }
-
-        body.light-theme .footer {
-            color: #1e293b;
-        }
-
-        .authors {
-            margin-top: 10px;
-            font-size: 13px;
-            color: #fff;
-            font-weight: 800;
-            background: rgba(15, 23, 42, 0.7);
-            backdrop-filter: blur(10px);
-            padding: 10px;
-            border-radius: 8px;
-            border: 1px solid rgba(249, 115, 22, 0.4);
-            text-transform: uppercase;
-        }
-
-        body.light-theme .authors {
-            background: rgba(255, 255, 255, 0.5);
-            color: #0f172a;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="CS2 CYBERHUB — настройка ПК и CS2 под ключ, конфиги про-игроков, гайды по аиму и движению.">
+<meta name="theme-color" content="#0b0f19">
+<title>CS2 CYBERHUB — настройка, конфиги, аналитика</title>
+
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem("theme");
+      if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  })();
+</script>
+
+<style>
+  :root,
+  [data-theme="dark"] {
+    --bg: #0b0f19;
+    --bg-grad-top: rgba(11, 15, 25, 0.65);
+    --bg-grad-bot: rgba(11, 15, 25, 0.85);
+    --bg-img: url("https://i.ytimg.com/vi/3bCj7XWvdsQ/maxresdefault.jpg");
+    --bg-img-mobile: url("https://pic.rtbcdn.ru/video/2025-07-18/ac/74/ac7421528283e1aeee43fa96c756ca98.jpg");
+    --text: #fff;
+    --text-soft: #e2e8f0;
+    --text-mute: #cbd5e1;
+    --accent: #f97316;
+    --accent-strong: #ea580c;
+    --card-bg: rgba(15, 23, 42, 0.7);
+    --card-bg-strong: rgba(15, 23, 42, 0.85);
+    --border: rgba(249, 115, 22, 0.4);
+    --border-strong: rgba(249, 115, 22, 0.5);
+    --row-line: rgba(255, 255, 255, 0.14);
+    --shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    --title-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+    --toggle-bg: rgba(15, 23, 42, 0.75);
+  }
+  [data-theme="light"] {
+    --bg: #cbd5e1;
+    --bg-grad-top: rgba(241, 245, 249, 0.5);
+    --bg-grad-bot: rgba(203, 213, 225, 0.6);
+    --text: #0f172a;
+    --text-soft: #1e293b;
+    --text-mute: #334155;
+    --accent: #ea580c;
+    --accent-strong: #c2410c;
+    --card-bg: rgba(255, 255, 255, 0.5);
+    --card-bg-strong: rgba(255, 255, 255, 0.8);
+    --border: rgba(234, 88, 12, 0.35);
+    --border-strong: rgba(234, 88, 12, 0.5);
+    --row-line: rgba(0, 0, 0, 0.14);
+    --shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    --title-shadow: 0 1px 4px rgba(255, 255, 255, 0.85);
+    --toggle-bg: rgba(255, 255, 255, 0.6);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: var(--text);
+    background-color: var(--bg);
+    background-image: linear-gradient(var(--bg-grad-top), var(--bg-grad-bot)), var(--bg-img);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 20px 10px calc(20px + env(safe-area-inset-bottom));
+    min-height: 100vh;
+    transition: background-color .3s ease, color .3s ease;
+    -webkit-font-smoothing: antialiased;
+  }
+  @media (max-width: 767px) {
+    body { background-image: linear-gradient(var(--bg-grad-top), var(--bg-grad-bot)), var(--bg-img-mobile); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  }
+
+  .container { width: 100%; max-width: 450px; }
+
+  .theme-toggle {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    margin: 0 auto 20px; padding: 8px 18px;
+    background: var(--toggle-bg);
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    border: 1px solid var(--accent); border-radius: 20px;
+    color: var(--text); font-size: 12px; font-weight: 800; letter-spacing: .4px;
+    text-transform: uppercase; cursor: pointer;
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .theme-toggle:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(249, 115, 22, .4); }
+  .theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  .header { text-align: center; margin-bottom: 25px; }
+  .header h1 {
+    font-size: clamp(22px, 6vw, 28px); font-weight: 900; color: var(--text);
+    text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px;
+    text-shadow: var(--title-shadow);
+  }
+  .header h1 span { color: var(--accent); }
+  .header p { font-size: 13px; font-weight: 600; color: var(--text-soft); text-shadow: var(--title-shadow); }
+
+  .section-title {
+    font-size: 14px; font-weight: 800; color: var(--accent);
+    margin: 25px 0 12px; padding-bottom: 6px;
+    border-bottom: 2px solid var(--accent);
+    text-transform: uppercase; letter-spacing: 1px;
+    text-shadow: var(--title-shadow);
+  }
+  [data-theme="light"] .section-title { text-shadow: none; }
+
+  .card {
+    background: var(--card-bg);
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    border: 1px solid var(--border); border-radius: 14px;
+    padding: 16px; margin-bottom: 16px;
+    box-shadow: var(--shadow);
+    content-visibility: auto;
+    contain-intrinsic-size: auto 320px;
+  }
+  .card h2 { font-size: 18px; font-weight: 800; color: var(--text); margin-bottom: 8px; }
+  .card p, .card ul { font-size: 13px; line-height: 1.5; color: var(--text-soft); margin-bottom: 10px; }
+  .card ul { padding-left: 18px; }
+  .card ul li { margin-bottom: 4px; }
+
+  .card img {
+    display: block; width: 100%; height: 220px; object-fit: cover;
+    border-radius: 10px; margin-bottom: 12px;
+    border: 1px solid var(--accent);
+    background: var(--card-bg-strong);
+  }
+
+  .player-desc { font-size: 12px; font-style: italic; color: var(--text-mute); line-height: 1.4; margin-bottom: 12px; }
+
+  .badge {
+    display: inline-block; padding: 4px 10px; margin-bottom: 8px;
+    background: var(--accent); color: #fff; border-radius: 6px;
+    font-size: 11px; font-weight: 800; text-transform: uppercase;
+  }
+  .badge.legend { background: linear-gradient(45deg, #f59e0b, #ef4444); box-shadow: 0 2px 8px rgba(245, 158, 11, .5); }
+
+  .accordion-header {
+    display: flex; justify-content: space-between; align-items: center;
+    cursor: pointer; user-select: none; background: none; border: 0;
+    width: 100%; text-align: left; color: inherit; padding: 0;
+  }
+  .accordion-header:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 6px; }
+  .accordion-header h2 { margin-bottom: 0; pointer-events: none; }
+  .accordion-icon { font-size: 16px; color: var(--accent); transition: transform .3s ease; pointer-events: none; }
+  .accordion-header[aria-expanded="true"] .accordion-icon { transform: rotate(180deg); }
+  .accordion-content {
+    display: grid; grid-template-rows: 0fr;
+    transition: grid-template-rows .35s ease;
+  }
+  .accordion-content.active {
+    grid-template-rows: 1fr; margin-top: 12px; padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+  .accordion-content > div { overflow: hidden; }
+
+  .price-list, .payment-list { list-style: none; padding-left: 0; }
+  .price-item, .payment-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 10px 0; font-size: 13px; font-weight: 600;
+    border-bottom: 1px solid var(--row-line);
+  }
+  .price-item:last-child, .payment-row:last-child { border-bottom: none; }
+  .price-tag {
+    color: var(--accent); font-weight: 800; padding: 6px 12px; border-radius: 6px;
+    background: rgba(249, 115, 22, .2); border: 1px solid var(--border-strong);
+    cursor: pointer; transition: background .2s, color .2s; font: inherit;
+  }
+  .price-tag:hover, .price-tag:focus-visible { background: var(--accent); color: #fff; }
+
+  .code-box {
+    background: var(--card-bg-strong); color: var(--accent);
+    padding: 10px; border-radius: 8px; border: 1px solid var(--border-strong);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 13px; font-weight: 700; text-align: center;
+    word-break: break-all; margin-bottom: 10px;
+  }
+
+  .payment-val { font-weight: 800; color: var(--accent); }
+
+  .btn, .copy-btn, .sum-btn {
+    font: inherit; cursor: pointer; border: none;
+    transition: transform .15s ease, background .2s ease, box-shadow .2s ease;
+  }
+  .btn, .copy-btn, .sum-btn, .theme-toggle, .price-tag { -webkit-tap-highlight-color: transparent; }
+  .btn {
+    display: block; width: 100%; padding: 12px 0; margin-bottom: 8px;
+    background: var(--accent); color: #fff; text-decoration: none;
+    font-weight: 800; font-size: 13px; border-radius: 8px; text-align: center;
+    text-transform: uppercase; box-shadow: 0 4px 12px rgba(249, 115, 22, .3);
+  }
+  .btn:hover, .btn:focus-visible { background: var(--accent-strong); transform: translateY(-2px); }
+  .btn:active { transform: translateY(0); }
+  .btn-yt { background: #dc2626; box-shadow: 0 4px 12px rgba(220, 38, 38, .3); }
+  .btn-yt:hover, .btn-yt:focus-visible { background: #b91c1c; }
+  .btn-ymoney { background: #8b5cf6; box-shadow: 0 4px 12px rgba(139, 92, 246, .3); }
+  .btn-ymoney:hover, .btn-ymoney:focus-visible { background: #7c3aed; }
+  .btn-ckassa { background: #2563eb; box-shadow: 0 4px 12px rgba(37, 99, 235, .3); }
+  .btn-ckassa:hover, .btn-ckassa:focus-visible { background: #1d4ed8; }
+
+  .copy-btn {
+    margin-left: 8px; padding: 4px 8px; font-size: 11px; font-weight: 700;
+    background: rgba(249, 115, 22, .2); border: 1px solid var(--accent);
+    color: var(--text); border-radius: 6px;
+  }
+  .copy-btn:hover, .copy-btn:focus-visible { background: var(--accent); color: #fff; }
+
+  .sum-buttons { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0; }
+  .sum-btn {
+    flex: 1; min-width: 70px; padding: 8px 4px;
+    background: var(--card-bg-strong); border: 1px solid var(--border-strong);
+    color: var(--text); border-radius: 6px; font-size: 12px; font-weight: 700; text-align: center;
+  }
+  .sum-btn:hover, .sum-btn:focus-visible { background: var(--accent); color: #fff; }
+
+  .input-group { margin-bottom: 10px; }
+  .input-group label {
+    display: block; font-size: 11px; font-weight: 700;
+    margin-bottom: 4px; color: var(--text-soft); text-transform: uppercase;
+  }
+  .custom-input {
+    width: 100%; padding: 10px; font: inherit; font-size: 13px; font-weight: 600;
+    background: var(--card-bg-strong); color: var(--text);
+    border: 1px solid var(--border-strong); border-radius: 8px; outline: none;
+    transition: border-color .2s, box-shadow .2s;
+  }
+  .custom-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(249, 115, 22, .25); }
+  .custom-input:invalid { border-color: #ef4444; }
+
+  .contact-link { color: var(--accent); font-weight: 800; text-decoration: none; }
+  .contact-link:hover { text-decoration: underline; }
+
+  .footer {
+    text-align: center; font-size: 12px; font-weight: 600; color: var(--text-soft);
+    margin-top: 25px; padding-top: 20px; line-height: 1.6;
+    border-top: 1px solid var(--border);
+  }
+  .authors {
+    margin-top: 10px; padding: 10px; font-size: 13px; font-weight: 800;
+    color: var(--text); text-transform: uppercase;
+    background: var(--card-bg); border: 1px solid var(--border); border-radius: 8px;
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  }
+
+  .toast {
+    position: fixed; left: 50%; bottom: 24px;
+    transform: translate(-50%, 140%);
+    background: var(--card-bg-strong); color: var(--text);
+    border: 1px solid var(--accent); border-radius: 10px;
+    padding: 12px 18px; font-size: 13px; font-weight: 700;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .5);
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    transition: transform .3s cubic-bezier(.2, .9, .3, 1.2);
+    z-index: 1000; max-width: 90vw; text-align: center; pointer-events: none;
+  }
+  .toast.show { transform: translate(-50%, 0); }
+
+  @media (prefers-reduced-transparency: reduce) {
+    .card, .theme-toggle, .authors, .toast { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  }
+</style>
 </head>
 <body>
-    <div class="container">
-        <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()">
-            <span id="themeIcon">☀️</span> <span id="themeText">Светлая тема</span>
-        </button>
+<main class="container">
+  <button class="theme-toggle" id="themeToggle" type="button" aria-live="polite">
+    <span id="themeIcon" aria-hidden="true">☀️</span>
+    <span id="themeText">Светлая тема</span>
+  </button>
 
-        <div class="header">
-            <h1>CS2 <span>CYBERHUB</span></h1>
-            <p>Парный проект по информатике | Настройка, конфиги и аналитика</p>
-        </div>
+  <header class="header">
+    <h1>CS2 <span>CYBERHUB</span></h1>
+    <p>Настройка, конфиги и аналитика CS2</p>
+  </header>
 
-        <div class="section-title">Прайс-лист услуг</div>
-        <div class="card">
-            <h2>Настройка ПК и CS2 под ключ</h2>
-            <p>Нажмите на цену, чтобы сразу перейти к оплате нужной суммы:</p>
-            <ul class="price-list">
-                <li class="price-item"><span>Оптимизация Windows &amp; NVIDIA/AMD</span><span class="price-tag" onclick="payInstant(500)">500 ₽</span></li>
-                <li class="price-item"><span>Параметры запуска Steam &amp; CS2</span><span class="price-tag" onclick="payInstant(300)">300 ₽</span></li>
-                <li class="price-item"><span>Кастомное разрешение 4:3 stretched</span><span class="price-tag" onclick="payInstant(250)">250 ₽</span></li>
-                <li class="price-item"><span>Полный сетап (ПК + CS2 + Прицел/Сенса)</span><span class="price-tag" onclick="payInstant(900)">900 ₽</span></li>
-            </ul>
-        </div>
-
-        <div class="section-title">Оплата и Реквизиты</div>
-        <div class="card">
-            <h2>Быстрый перевод через ЮMoney / СБП</h2>
-            <p>Нажмите на быструю сумму или введите свою — перекинет прямо на форму перевода с вбитым номером:</p>
-            <ul class="payment-list">
-                <li class="payment-row">
-                    <span>📱 Номер телефона:</span>
-                    <span><strong class="payment-val" id="phoneNum">+7 (992) 237-06-72</strong><button class="copy-btn" onclick="copyPhone()">Копировать</button></span>
-                </li>
-                <li class="payment-row">
-                    <span>🏦 Банк:</span>
-                    <span class="payment-val">ЮMoney (СБП)</span>
-                </li>
-                <li class="payment-row">
-                    <span>👤 Получатель:</span>
-                    <span class="payment-val">Ренат Б. / Самир Б.</span>
-                </li>
-            </ul>
-
-            <div class="input-group">
-                <label>Быстрый выбор суммы (сразу откроет оплату):</label>
-                <div class="sum-buttons">
-                    <button class="sum-btn" onclick="payInstant(250)">250 ₽</button>
-                    <button class="sum-btn" onclick="payInstant(300)">300 ₽</button>
-                    <button class="sum-btn" onclick="payInstant(500)">500 ₽</button>
-                    <button class="sum-btn" onclick="payInstant(900)">900 ₽</button>
-                </div>
-            </div>
-
-            <div class="input-group">
-                <label>Или введите свою сумму (₽):</label>
-                <input type="number" id="ymAmount" class="custom-input" placeholder="Введите сумму..." value="500">
-            </div>
-
-            <button onclick="payCustom()" class="btn btn-ymoney">Перевести на номер +79922370672</button>
-        </div>
-
-        <div class="section-title">Пополнение Steam</div>
-        <div class="card">
-            <h2>Пополнение баланса Steam</h2>
-            <p>Переход на прямой шлюз пополнения Steam через CKassa:</p>
-
-            <div class="input-group">
-                <label>Логин Steam:</label>
-                <input type="text" id="steamAccountId" class="custom-input" placeholder="Введите Ваш логин Steam...">
-            </div>
-
-            <div class="input-group">
-                <label>Сумма пополнения (₽):</label>
-                <input type="number" id="steamAmount" class="custom-input" placeholder="Введите сумму..." value="100">
-            </div>
-
-            <button class="btn btn-ckassa" onclick="paySteamCkassa()">Пополнить Steam через CKassa</button>
-        </div>
-
-        <div class="section-title">Тренировка и Прогресс</div>
-        <div class="card">
-            <h2>🎯 Ежедневный план тренировок AIM & Movement</h2>
-            <p>Ежедневный норматив киберспортсмена для стабильной стрельбы:</p>
-            <ul>
-                <li><b>Aim_Botz:</b> 500 киллов (250 статика + 250 в движении)</li>
-                <li><b>Deathmatch (DM):</b> 300 киллов на серверах HSDM / FFA</li>
-                <li><b>Prefire Maps:</b> 100 киллов с зачисткой основных позиций (Mirage / Inferno)</li>
-            </ul>
-        </div>
-
-        <div class="card">
-            <h2>🎬 Видеогайды по контр-стрейфам и механике</h2>
-            <p>Разбор ключевых техник стрельбы и движения:</p>
-            <a href="https://www.youtube.com/results?search_query=cs2+counter+strafe+guide" target="_blank" class="btn btn-yt">Гайд по Контр-стрейфам (YouTube)</a>
-            <a href="https://www.youtube.com/results?search_query=cs2+spray+control+tutorial" target="_blank" class="btn btn-yt">Контроль спрея и отдачи (YouTube)</a>
-        </div>
-
-        <div class="section-title">Инструкции по настройке</div>
-        <div class="card">
-            <h2>1. Параметры запуска Steam</h2>
-            <p>Нажмите ПКМ на CS2 в Steam -&gt; Свойства -&gt; Параметры запуска:</p>
-            <div class="code-box">-novid -high -threads 8 +cl_cmdrate 128 +cl_updaterate 128 -nojoy +fps_max 0</div>
-        </div>
-
-        <div class="card">
-            <div class="accordion-header" onclick="toggleAccordion()">
-                <h2>2. Настройки графики</h2>
-                <span class="accordion-icon">▼</span>
-            </div>
-            <div class="accordion-content" id="graphicsContent">
-                <p>Рекомендуемые киберспортивные параметры графики для высокого FPS:</p>
-                <ul>
-                    <li><b>Разрешение:</b> 1280x960 или 1440x1080 (4:3 Stretched)</li>
-                    <li><b>Режим дисплея:</b> На весь экран</li>
-                    <li><b>Повышенный контраст игроков:</b> Включено</li>
-                    <li><b>Сглаживание:</b> 4x MSAA</li>
-                    <li><b>Качество теней:</b> Низкое / Среднее</li>
-                    <li><b>NVIDIA Reflex Low Latency:</b> Включено + Буст</li>
-                </ul>
-            </div>
-        </div>
-
-        <div class="section-title">Про-игроки и конфиги</div>
-        
-        <!-- 1. m0NESY -->
-        <div class="card">
-            <span class="badge">Team Falcons</span>
-            <img src="https://img.championat.com/lpv1nwIFuogZ-DFpIvJArHEJrL638I7pKYyBK5-3BCo/p(w:1350/h:900)/news/big/i/s/team-falcons-s-m0nesy-proshla-v-final-iem-cologne-major-2026-v-cs-2_1781988221468219053.jpg" alt="m0NESY">
-            <h2>m0NESY (Ilya Osipov)</h2>
-            <p class="player-desc">Молодой вундеркинд и один из лучших снайперов мировой сцены, известнейший своими невероятными флик-шотами и молниеносной реакцией с AWP.</p>
-            <p>Параметры:</p>
-            <ul>
-                <li><b>DPI:</b> 400 | <b>Sensitivity:</b> 2.0 | <b>eDPI:</b> 800</li>
-                <li><b>Разрешение:</b> 1280x960 (4:3 Stretched)</li>
-            </ul>
-            <div class="code-box">CSGO-wA43v-3O3U3-k8mOq-s6Pz5-983yC</div>
-            <a href="https://www.hltv.org/player/19230/m0nesy" target="_blank" class="btn">Профиль m0NESY на HLTV</a>
-            <a href=https://configs-csgo.ru/players/m0NESY.html target="_blank" class="btn">Актуальный конфиг m0NESY</a>
-        </div>
-
-        <!-- 2. donk -->
-        <div class="card">
-            <span class="badge">Team Spirit</span>
-            <img src="https://img-cdn.hltv.org/gallerypicture/1qfHisdneJ-3vE85PFXyWg.jpg?auto=compress&amp;ixlib=java-2.1.0&amp;m=%2Fm.png&amp;mw=320&amp;mx=59&amp;my=1421&amp;q=75&amp;w=2400&amp;s=7b321189a9dd67bc5beaec2723e004cf" alt="donk">
-            <h2>donk (Danil Kryshkovets)</h2>
-            <p class="player-desc">Молодой феномен и рифлер, разрывающий про-сцену феноменальным аимом, невероятным контролем спрея и ультра-агрессивным стилем игры.</p>
-            <p>Параметры:</p>
-            <ul>
-                <li><b>DPI:</b> 800 | <b>Sensitivity:</b> 1.25 | <b>eDPI:</b> 1000</li>
-                <li><b>Разрешение:</b> 1280x960 (4:3 Stretched)</li>
-            </ul>
-            <div class="code-box">CSGO-xPVXN-4vAuq-HNmWV-Awctc-pL3ED</div>
-            <a href="https://www.hltv.org/player/21167/donk" target="_blank" class="btn">Профиль donk на HLTV</a>
-            <a href="https://configs-csgo.ru/players/donk.html" target="_blank" class="btn">Актуальный конфиг donk</a>
-        </div>
-
-        <!-- 3. ZywOo -->
-        <div class="card">
-            <span class="badge">Team Vitality</span>
-            <img src="https://img-cdn.hltv.org/playerbodyshot/blnoWFtH8GUJZjhr8H0P4u.png?bg=3e4c54&amp;h=800&amp;ixlib=java-2.1.0&amp;rect=121%2C8%2C467%2C467&amp;w=800&amp;s=e3a0e62125c9cf3f44077e5c0792687a" alt="ZywOo">
-            <h2>ZywOo (Mathieu Herbaut)</h2>
-            <p class="player-desc">Французский гений, неоднократный №1 игрок мира по версии HLTV. Отличается невероятно стабильной, умной и хладнокровной игрой с любым оружием.</p>
-            <p>Параметры:</p>
-            <ul>
-                <li><b>DPI:</b> 400 | <b>Sensitivity:</b> 2.0 | <b>eDPI:</b> 800</li>
-                <li><b>Разрешение:</b> 1280x960 (4:3 Stretched)</li>
-            </ul>
-            <div class="code-box">CSGO-2zK3P-3O3U3-k8mOq-s6Pz5-983yC</div>
-            <a href="https://www.hltv.org/player/11893/zywoo" target="_blank" class="btn">Профиль ZywOo на HLTV</a>
-            <a href="https://configs-csgo.ru/players/ZywOo.html" target="_blank" class="btn">Актуальный конфиг ZywOo</a>
-        </div>
-
-        <!-- 4. s1mple -->
-        <div class="card">
-            <span class="badge legend">LEGEND</span>
-            <img src="https://staticg.sportskeeda.com/editor/2024/04/e3b51-17144587925231-1920.jpg" alt="s1mple">
-            <h2>s1mple (Oleksandr Kostyliev)</h2>
-            <p class="player-desc">Легенда CS и лучший игрок в истории CS:GO (GOAT). Обладатель рекордного количества индивидуальных наград MVP и чемпион Major-турниров.</p>
-            <p>Параметры:</p>
-            <ul>
-                <li><b>DPI:</b> 400 | <b>Sensitivity:</b> 3.09 | <b>eDPI:</b> 1236</li>
-                <li><b>Разрешение:</b> 1280x960 (4:3 Stretched)</li>
-            </ul>
-            <div class="code-box">CSGO-V9AQt-XiEkj-qcEqC-Xsbx7-UfdBN</div>
-            <a href="https://www.hltv.org/player/7998/s1mple" target="_blank" class="btn">Профиль s1mple на HLTV</a>
-            <a href=https://configs-csgo.ru/players/S1mple.html target="_blank" class="btn">Актуальный конфиг s1mple</a>
-        </div>
-
-        <div class="section-title">Контакты</div>
-        <div class="card">
-            <h2>Связаться с нами</h2>
-            <ul>
-                <li><b>Email:</b> <a href="mailto:trainingcs2cybersport@gmail.com" class="contact-link">trainingcs2cybersport@gmail.com</a></li>
-                <li><b>Телефон:</b> <a href="tel:+79922370672" class="contact-link">+7 (992) 237-06-72</a></li>
-            </ul>
-        </div>
-
-        <div class="footer">
-            Проект по информатике | 9Б класс
-            <div class="authors">Авторы работы: Байдин Ренат &amp; Бирганов Самир</div>
-        </div>
+  <section aria-labelledby="priceTitle">
+    <h2 class="section-title" id="priceTitle">Прайс-лист услуг</h2>
+    <div class="card">
+      <h2>Настройка ПК и CS2 под ключ</h2>
+      <p>Нажмите на цену, чтобы сразу перейти к оплате нужной суммы:</p>
+      <ul class="price-list">
+        <li class="price-item"><span>Оптимизация Windows &amp; NVIDIA/AMD</span><button class="price-tag" type="button" data-pay="500">500 ₽</button></li>
+        <li class="price-item"><span>Параметры запуска Steam &amp; CS2</span><button class="price-tag" type="button" data-pay="300">300 ₽</button></li>
+        <li class="price-item"><span>Кастомное разрешение 4:3 stretched</span><button class="price-tag" type="button" data-pay="250">250 ₽</button></li>
+        <li class="price-item"><span>Полный сетап (ПК + CS2 + Прицел/Сенса)</span><button class="price-tag" type="button" data-pay="900">900 ₽</button></li>
+      </ul>
     </div>
+  </section>
 
-    <script>
-        const PHONE_NUMBER = "79922370672";
+  <section aria-labelledby="payTitle">
+    <h2 class="section-title" id="payTitle">Оплата и Реквизиты</h2>
+    <div class="card">
+      <h2>Быстрый перевод через ЮMoney / СБП</h2>
+      <p>Нажмите на быструю сумму или введите свою — перекинет прямо на форму перевода с вбитым номером:</p>
+      <ul class="payment-list">
+        <li class="payment-row">
+          <span>📱 Номер телефона:</span>
+          <span><strong class="payment-val" id="phoneNum">+7 (992) 237-06-72</strong>
+            <button class="copy-btn" type="button" id="copyPhoneBtn" aria-label="Скопировать номер телефона">Копировать</button></span>
+        </li>
+        <li class="payment-row"><span>🏦 Банк:</span><span class="payment-val">ЮMoney (СБП)</span></li>
+        <li class="payment-row"><span>👤 Получатель:</span><span class="payment-val">Ренат Б.</span></li>
+      </ul>
 
-        function payInstant(sum) {
-            const url = `https://yoomoney.ru/transfer/quickpay?receiver=${PHONE_NUMBER}&sum=${sum}`;
-            window.open(url, '_blank');
-        }
+      <div class="input-group">
+        <label for="sumQuick">Быстрый выбор суммы (сразу откроет оплату):</label>
+        <div class="sum-buttons" id="sumQuick">
+          <button class="sum-btn" type="button" data-pay="250">250 ₽</button>
+          <button class="sum-btn" type="button" data-pay="300">300 ₽</button>
+          <button class="sum-btn" type="button" data-pay="500">500 ₽</button>
+          <button class="sum-btn" type="button" data-pay="900">900 ₽</button>
+        </div>
+      </div>
 
-        function payCustom() {
-            const sum = document.getElementById("ymAmount").value || 100;
-            payInstant(sum);
-        }
+      <div class="input-group">
+        <label for="ymAmount">Или введите свою сумму (₽):</label>
+        <input type="number" id="ymAmount" class="custom-input" placeholder="Введите сумму..." value="500" min="1" max="100000" inputmode="numeric">
+      </div>
 
-        function paySteamCkassa() {
-            const accountId = document.getElementById("steamAccountId").value;
-            const amount = document.getElementById("steamAmount").value;
-            
-            if (!accountId) {
-                alert("Пожалуйста, введите Ваш логин Steam!");
-                return;
-            }
-            
-            window.open(`https://game.ckassa.ru/pay?account=${encodeURIComponent(accountId)}&amount=${amount}`, '_blank');
-        }
+      <button class="btn btn-ymoney" type="button" id="payCustomBtn">Перевести на номер +79922370672</button>
+    </div>
+  </section>
 
-        function toggleAccordion() {
-            const e = document.querySelector(".accordion-header"),
-                t = document.getElementById("graphicsContent");
-            e.classList.toggle("active");
-            t.classList.toggle("active");
-        }
+  <section aria-labelledby="steamTitle">
+    <h2 class="section-title" id="steamTitle">Пополнение Steam</h2>
+    <div class="card">
+      <h2>Пополнение баланса Steam</h2>
+      <p>Переход на прямой шлюз пополнения Steam через CKassa:</p>
+      <div class="input-group">
+        <label for="steamAccountId">Логин Steam:</label>
+        <input type="text" id="steamAccountId" class="custom-input" placeholder="Введите Ваш логин Steam..." autocomplete="off">
+      </div>
+      <div class="input-group">
+        <label for="steamAmount">Сумма пополнения (₽):</label>
+        <input type="number" id="steamAmount" class="custom-input" placeholder="Введите сумму..." value="100" min="1" max="100000" inputmode="numeric">
+      </div>
+      <button class="btn btn-ckassa" type="button" id="paySteamBtn">Пополнить Steam через CKassa</button>
+    </div>
+  </section>
 
-        function toggleTheme() {
-            const e = document.getElementById("themeIcon"),
-                t = document.getElementById("themeText");
-            document.body.classList.toggle("light-theme");
-            const n = document.body.classList.contains("light-theme");
-            localStorage.setItem("theme", n ? "light" : "dark");
-            if (n) {
-                e.textContent = "🌙";
-                t.textContent = "Тёмная тема";
-            } else {
-                e.textContent = "☀️";
-                t.textContent = "Светлая тема";
-            }
-        }
+  <section aria-labelledby="trainTitle">
+    <h2 class="section-title" id="trainTitle">Тренировка и Прогресс</h2>
+    <div class="card">
+      <h2>🎯 Ежедневный план тренировок AIM &amp; Movement</h2>
+      <p>Ежедневный норматив киберспортсмена для стабильной стрельбы:</p>
+      <ul>
+        <li><b>Aim_Botz:</b> 500 киллов (250 статика + 250 в движении)</li>
+        <li><b>Deathmatch (DM):</b> 300 киллов на серверах HSDM / FFA</li>
+        <li><b>Prefire Maps:</b> 100 киллов с зачисткой основных позиций (Mirage / Inferno)</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>🎬 Видеогайды по контр-стрейфам и механике</h2>
+      <p>Разбор ключевых техник стрельбы и движения:</p>
+      <a href="https://www.youtube.com/results?search_query=cs2+counter+strafe+guide" target="_blank" rel="noopener noreferrer" class="btn btn-yt">Гайд по Контр-стрейфам (YouTube)</a>
+      <a href="https://www.youtube.com/results?search_query=cs2+spray+control+tutorial" target="_blank" rel="noopener noreferrer" class="btn btn-yt">Контроль спрея и отдачи (YouTube)</a>
+    </div>
+  </section>
 
-        function copyPhone() {
-            const e = document.getElementById("phoneNum").innerText;
-            navigator.clipboard.writeText(e).then(() => {
-                alert("Номер телефона скопирован!");
-            });
-        }
+  <section aria-labelledby="instrTitle">
+    <h2 class="section-title" id="instrTitle">Инструкции по настройке</h2>
+    <div class="card">
+      <h2>1. Параметры запуска Steam</h2>
+      <p>Нажмите ПКМ на CS2 в Steam → Свойства → Параметры запуска:</p>
+      <div class="code-box">-novid -high -threads 8 +cl_cmdrate 128 +cl_updaterate 128 -nojoy +fps_max 0</div>
+    </div>
+    <div class="card">
+      <button class="accordion-header" type="button" id="graphicsHeader" aria-expanded="false" aria-controls="graphicsContent">
+        <h2>2. Настройки графики</h2>
+        <span class="accordion-icon" aria-hidden="true">▼</span>
+      </button>
+      <div class="accordion-content" id="graphicsContent" role="region" aria-labelledby="graphicsHeader">
+        <div>
+          <p>Рекомендуемые киберспортивные параметры графики для высокого FPS:</p>
+          <ul>
+            <li><b>Разрешение:</b> 1280x960 или 1440x1080 (4:3 Stretched)</li>
+            <li><b>Режим дисплея:</b> На весь экран</li>
+            <li><b>Повышенный контраст игроков:</b> Включено</li>
+            <li><b>Сглаживание:</b> 4x MSAA</li>
+            <li><b>Качество теней:</b> Низкое / Среднее</li>
+            <li><b>NVIDIA Reflex Low Latency:</b> Включено + Буст</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
 
-        window.addEventListener("DOMContentLoaded", () => {
-            const e = localStorage.getItem("theme"),
-                t = document.getElementById("themeIcon"),
-                n = document.getElementById("themeText");
-            if ("light" === e) {
-                document.body.classList.add("light-theme");
-                if (t && n) {
-                    t.textContent = "🌙";
-                    n.textContent = "Тёмная тема";
-                }
-            }
-        });
-    </script>
+  <section aria-labelledby="proTitle">
+    <h2 class="section-title" id="proTitle">Про-игроки и конфиги</h2>
+
+    <article class="card">
+      <span class="badge">Team Falcons</span>
+      <img src="https://img.championat.com/lpv1nwIFuogZ-DFpIvJArHEJrL638I7pKYyBK5-3BCo/p(w:1350/h:900)/news/big/i/s/team-falcons-s-m0nesy-proshla-v-final-iem-cologne-major-2026-v-cs-2_1781988221468219053.jpg" alt="m0NESY" width="420" height="220" loading="lazy" decoding="async">
+      <h2>m0NESY (Ilya Osipov)</h2>
+      <p class="player-desc">Молодой вундеркинд и один из лучших снайперов мировой сцены, известный невероятными флик-шотами и молниеносной реакцией с AWP.</p>
+      <p>Параметры:</p>
+      <ul>
+        <li><b>DPI:</b> 400 | <b>Sensitivity:</b> 2.0 | <b>eDPI:</b> 800</li>
+        <li><b>Разрешение:</b> 1280x960 (4:3 Stretched)</li>
+      </ul>
+      <div class="code-box">CSGO-wA43v-3O3U3-k8mOq-s6Pz5-983yC</div>
+      <a href="https://www.hltv.org/player/19230/m0nesy" target="_blank" rel="noopener noreferrer" class="btn">Профиль m0NESY на HLTV</a>
+      <a href="https://configs-csgo.ru/players/m0NESY.html" target="_blank" rel="noopener noreferrer" class="btn">Актуальный конфиг m0NESY</a>
+    </article>
+
+    <article class="card">
+      <span class="badge">Team Spirit</span>
+      <img src="https://img-cdn.hltv.org/gallerypicture/1qfHisdneJ-3vE85PFXyWg.jpg?auto=compress&ixlib=java-2.1.0&m=%2Fm.png&mw=320&mx=59&my=1421&q=75&w=2400&s=7b321189a9dd67bc5beaec2723e004cf" alt="donk" width="420" height="220" loading="lazy" decoding="async">
+      <h2>donk (Danil Kryshkovets)</h2>
+      <p class="player-desc">Молодой феномен и рифлер, разрывающий про-сцену феноменальным аимом, контролем спрея и ультра-агрессивным стилем игры.</p>
+      <p>Параметры:</p>
+      <ul>
+        <li><b>DPI:</b> 800 | <b>Sensitivity:</b> 1.25 | <b>eDPI:</b> 1000</li>
+        <li><b>Разрешение:</b> 1280x960 (4:3 Stretched)</li>
+      </ul>
+      <div class="code-box">CSGO-xPVXN-4vAuq-HNmWV-Awctc-pL3ED</div>
+      <a href="https://www.hltv.org/player/21167/donk" target="_blank" rel="noopener noreferrer" class="btn">Профиль donk на HLTV</a>
+      <a href="https://configs-csgo.ru/players/donk.html" target="_blank" rel="noopener noreferrer" class="btn">Актуальный конфиг donk</a>
+    </article>
+
+    <article class="card">
+      <span class="badge">Team Vitality</span>
+      <img src="https://img-cdn.hltv.org/playerbodyshot/blnoWFtH8GUJZjhr8H0P4u.png?bg=3e4c54&h=800&ixlib=java-2.1.0&rect=121%2C8%2C467%2C467&w=800&s=e3a0e62125c9cf3f44077e5c0792687a" alt="ZywOo" width="420" height="220" loading="lazy" decoding="async">
+      <h2>ZywOo (Mathieu Herbaut)</h2>
+      <p class="player-desc">Французский гений, неоднократный №1 игрок мира по версии HLTV. Отличается стабильной, умной и хладнокровной игрой с любым оружием.</p>
+      <p>Параметры:</p>
+      <ul>
+        <li><b>DPI:</b> 400 | <b>Sensitivity:</b> 2.0 | <b>eDPI:</b> 800</li>
+        <li><b>Разрешение:</b> 1280x960 (4:3 Stretched)</li>
+      </ul>
+      <div class="code-box">CSGO-2zK3P-3O3U3-k8mOq-s6Pz5-983yC</div>
+      <a href="https://www.hltv.org/player/11893/zywoo" target="_blank" rel="noopener noreferrer" class="btn">Профиль ZywOo на HLTV</a>
+      <a href="https://configs-csgo.ru/players/ZywOo.html" target="_blank" rel="noopener noreferrer" class="btn">Актуальный конфиг ZywOo</a>
+    </article>
+
+    <article class="card">
+      <span class="badge legend">LEGEND</span>
+      <img src="https://staticg.sportskeeda.com/editor/2024/04/e3b51-17144587925231-1920.jpg" alt="s1mple" width="420" height="220" loading="lazy" decoding="async">
+      <h2>s1mple (Oleksandr Kostyliev)</h2>
+      <p class="player-desc">Легенда CS и лучший игрок в истории CS:GO (GOAT). Обладатель рекордного количества наград MVP и чемпион Major-турниров.</p>
+      <p>Параметры:</p>
+      <ul>
+        <li><b>DPI:</b> 400 | <b>Sensitivity:</b> 3.09 | <b>eDPI:</b> 1236</li>
+        <li><b>Разрешение:</b> 1280x960 (4:3 Stretched)</li>
+      </ul>
+      <div class="code-box">CSGO-V9AQt-XiEkj-qcEqC-Xsbx7-UfdBN</div>
+      <a href="https://www.hltv.org/player/7998/s1mple" target="_blank" rel="noopener noreferrer" class="btn">Профиль s1mple на HLTV</a>
+      <a href="https://configs-csgo.ru/players/S1mple.html" target="_blank" rel="noopener noreferrer" class="btn">Актуальный конфиг s1mple</a>
+    </article>
+  </section>
+
+  <section aria-labelledby="contactTitle">
+    <h2 class="section-title" id="contactTitle">Контакты</h2>
+    <div class="card">
+      <h2>Связаться с нами</h2>
+      <ul>
+        <li><b>Email:</b> <a href="mailto:trainingcs2cybersport@gmail.com" class="contact-link">trainingcs2cybersport@gmail.com</a></li>
+        <li><b>Телефон:</b> <a href="tel:+79922370672" class="contact-link">+7 (992) 237-06-72</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="authors">Байдин Р.</div>
+  </footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  const PHONE_NUMBER = "79922370672";
+  const YOOMONEY_URL = "https://yoomoney.ru/transfer/quickpay";
+  const CKASSA_URL   = "https://game.ckassa.ru/pay";
+
+  const $ = (sel, root = document) => root.querySelector(sel);
+
+  let toastTimer = null;
+  const toastEl = $("#toast");
+  function toast(msg, ms = 2200) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove("show"), ms);
+  }
+
+  function readAmount(inputEl) {
+    const v = parseFloat(inputEl.value);
+    if (!Number.isFinite(v) || v <= 0) {
+      toast("Введите корректную сумму больше 0");
+      inputEl.focus();
+      return null;
+    }
+    if (v > 100000) {
+      toast("Слишком большая сумма (макс. 100 000 ₽)");
+      inputEl.focus();
+      return null;
+    }
+    return Math.round(v * 100) / 100;
+  }
+
+  function payInstant(sum) {
+    const url = `${YOOMONEY_URL}?receiver=${PHONE_NUMBER}&sum=${encodeURIComponent(sum)}`;
+    window.open(url, "_blank", "noopener,noreferrer");
+  }
+
+  document.addEventListener("click", (ev) => {
+    const payEl = ev.target.closest("[data-pay]");
+    if (payEl) {
+      const sum = parseInt(payEl.dataset.pay, 10);
+      if (Number.isFinite(sum)) payInstant(sum);
+      return;
+    }
+
+    if (ev.target.closest("#payCustomBtn")) {
+      const amt = readAmount($("#ymAmount"));
+      if (amt !== null) payInstant(amt);
+      return;
+    }
+
+    if (ev.target.closest("#paySteamBtn")) {
+      const acc = $("#steamAccountId").value.trim();
+      const amt = readAmount($("#steamAmount"));
+      if (!acc) { toast("Введите логин Steam"); $("#steamAccountId").focus(); return; }
+      if (amt === null) return;
+      const url = `${CKASSA_URL}?account=${encodeURIComponent(acc)}&amount=${encodeURIComponent(amt)}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+      return;
+    }
+
+    if (ev.target.closest("#copyPhoneBtn")) {
+      const phone = $("#phoneNum").innerText.trim();
+      copyText(phone).then(ok => toast(ok ? "Номер скопирован" : "Не удалось скопировать"));
+      return;
+    }
+
+    if (ev.target.closest("#themeToggle")) {
+      toggleTheme();
+      return;
+    }
+
+    if (ev.target.closest("#graphicsHeader")) {
+      toggleAccordion();
+    }
+  });
+
+  async function copyText(text) {
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+    } catch (_) {}
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return ok;
+    } catch (_) { return false; }
+  }
+
+  function toggleAccordion() {
+    const h = $("#graphicsHeader");
+    const c = $("#graphicsContent");
+    const open = h.getAttribute("aria-expanded") === "true";
+    h.setAttribute("aria-expanded", String(!open));
+    c.classList.toggle("active", !open);
+  }
+
+  function applyTheme(theme) {
+    document.documentElement.dataset.theme = theme;
+    const icon = $("#themeIcon"), text = $("#themeText");
+    if (theme === "light") {
+      icon.textContent = "🌙";
+      text.textContent = "Тёмная тема";
+    } else {
+      icon.textContent = "☀️";
+      text.textContent = "Светлая тема";
+    }
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", theme === "light" ? "#cbd5e1" : "#0b0f19");
+  }
+  function toggleTheme() {
+    const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
+    applyTheme(next);
+    try { localStorage.setItem("theme", next); } catch (_) {}
+  }
+
+  document.addEventListener("keydown", (ev) => {
+    if (ev.key !== "Enter") return;
+    if (ev.target.id === "ymAmount") { ev.preventDefault(); $("#payCustomBtn").click(); }
+    if (ev.target.id === "steamAccountId" || ev.target.id === "steamAmount") {
+      ev.preventDefault(); $("#paySteamBtn").click();
+    }
+  });
+
+  (function initTheme() {
+    let saved = "dark";
+    try { saved = localStorage.getItem("theme") || "dark"; } catch (_) {}
+    applyTheme(saved === "light" ? "light" : "dark");
+  })();
+})();
+</script>
 </body>
-    </html>
+</html>
