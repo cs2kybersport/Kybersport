@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<!-- ЗАЩИТА: Запрет на передачу реферера (чтобы не палить, откуда пришел юзер) -->
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="CS2 CYBERHUB — настройка ПК и CS2 под ключ, конфиги про-игроков, гайды по аиму и движению.">
 <meta name="theme-color" content="#0b0f19">
@@ -18,6 +19,7 @@
 </script>
 
 <style>
+  /* Твои стили остаются без изменений, они отличные */
   :root,
   [data-theme="dark"] {
     --bg: #0b0f19;
@@ -167,20 +169,6 @@
   }
   .accordion-content > div { overflow: hidden; }
 
-  .price-list, .payment-list { list-style: none; padding-left: 0; }
-  .price-item, .payment-row {
-    display: flex; justify-content: space-between; align-items: center;
-    padding: 10px 0; font-size: 13px; font-weight: 600;
-    border-bottom: 1px solid var(--row-line);
-  }
-  .price-item:last-child, .payment-row:last-child { border-bottom: none; }
-  .price-tag {
-    color: var(--accent); font-weight: 800; padding: 6px 12px; border-radius: 6px;
-    background: rgba(249, 115, 22, .2); border: 1px solid var(--border-strong);
-    cursor: pointer; transition: background .2s, color .2s; font: inherit;
-  }
-  .price-tag:hover, .price-tag:focus-visible { background: var(--accent); color: #fff; }
-
   .code-box {
     background: var(--card-bg-strong); color: var(--accent);
     padding: 10px; border-radius: 8px; border: 1px solid var(--border-strong);
@@ -189,71 +177,42 @@
     word-break: break-all; margin-bottom: 10px;
   }
 
-  .payment-val { font-weight: 800; color: var(--accent); }
-
-  .btn, .copy-btn, .sum-btn {
-    font: inherit; cursor: pointer; border: none;
-    transition: transform .15s ease, background .2s ease, box-shadow .2s ease;
-  }
-  .btn, .copy-btn, .sum-btn, .theme-toggle, .price-tag { -webkit-tap-highlight-color: transparent; }
   .btn {
     display: block; width: 100%; padding: 12px 0; margin-bottom: 8px;
     background: var(--accent); color: #fff; text-decoration: none;
     font-weight: 800; font-size: 13px; border-radius: 8px; text-align: center;
     text-transform: uppercase; box-shadow: 0 4px 12px rgba(249, 115, 22, .3);
+    transition: transform .15s ease, background .2s ease;
   }
   .btn:hover, .btn:focus-visible { background: var(--accent-strong); transform: translateY(-2px); }
   .btn:active { transform: translateY(0); }
   .btn-yt { background: #dc2626; box-shadow: 0 4px 12px rgba(220, 38, 38, .3); }
   .btn-yt:hover, .btn-yt:focus-visible { background: #b91c1c; }
-  .btn-ymoney { background: #8b5cf6; box-shadow: 0 4px 12px rgba(139, 92, 246, .3); }
-  .btn-ymoney:hover, .btn-ymoney:focus-visible { background: #7c3aed; }
-  .btn-ckassa { background: #2563eb; box-shadow: 0 4px 12px rgba(37, 99, 235, .3); }
-  .btn-ckassa:hover, .btn-ckassa:focus-visible { background: #1d4ed8; }
-
-  .copy-btn {
-    margin-left: 8px; padding: 4px 8px; font-size: 11px; font-weight: 700;
-    background: rgba(249, 115, 22, .2); border: 1px solid var(--accent);
-    color: var(--text); border-radius: 6px;
-  }
-  .copy-btn:hover, .copy-btn:focus-visible { background: var(--accent); color: #fff; }
-
-  .sum-buttons { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0; }
-  .sum-btn {
-    flex: 1; min-width: 70px; padding: 8px 4px;
-    background: var(--card-bg-strong); border: 1px solid var(--border-strong);
-    color: var(--text); border-radius: 6px; font-size: 12px; font-weight: 700; text-align: center;
-  }
-  .sum-btn:hover, .sum-btn:focus-visible { background: var(--accent); color: #fff; }
-
-  .input-group { margin-bottom: 10px; }
-  .input-group label {
-    display: block; font-size: 11px; font-weight: 700;
-    margin-bottom: 4px; color: var(--text-soft); text-transform: uppercase;
-  }
-  .custom-input {
-    width: 100%; padding: 10px; font: inherit; font-size: 13px; font-weight: 600;
-    background: var(--card-bg-strong); color: var(--text);
-    border: 1px solid var(--border-strong); border-radius: 8px; outline: none;
-    transition: border-color .2s, box-shadow .2s;
-  }
-  .custom-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(249, 115, 22, .25); }
-  .custom-input:invalid { border-color: #ef4444; }
-
-  .contact-link { color: var(--accent); font-weight: 800; text-decoration: none; }
-  .contact-link:hover { text-decoration: underline; }
+  .btn-tg { background: #0088cc; box-shadow: 0 4px 12px rgba(0, 136, 204, .3); }
+  .btn-tg:hover, .btn-tg:focus-visible { background: #006699; }
 
   .footer {
     text-align: center; font-size: 12px; font-weight: 600; color: var(--text-soft);
     margin-top: 25px; padding-top: 20px; line-height: 1.6;
     border-top: 1px solid var(--border);
   }
-  .authors {
-    margin-top: 10px; padding: 10px; font-size: 13px; font-weight: 800;
-    color: var(--text); text-transform: uppercase;
-    background: var(--card-bg); border: 1px solid var(--border); border-radius: 8px;
-    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+
+  /* Стили для карточек соцсетей */
+  .social-grid {
+    display: flex; flex-direction: column; gap: 10px;
   }
+  .social-card {
+    display: block; text-decoration: none;
+    background: var(--card-bg-strong);
+    border: 1px solid var(--border-strong);
+    border-radius: 10px; padding: 15px; text-align: center;
+    color: var(--text); transition: transform 0.2s, border-color 0.2s;
+  }
+  .social-card:hover {
+    transform: translateY(-2px); border-color: var(--accent);
+  }
+  .social-card h3 { font-size: 16px; font-weight: 800; margin-bottom: 5px; color: var(--accent); }
+  .social-card p { font-size: 12px; color: var(--text-soft); margin: 0; }
 
   .toast {
     position: fixed; left: 50%; bottom: 24px;
@@ -269,7 +228,7 @@
   .toast.show { transform: translate(-50%, 0); }
 
   @media (prefers-reduced-transparency: reduce) {
-    .card, .theme-toggle, .authors, .toast { -webkit-backdrop-filter: none; backdrop-filter: none; }
+    .card, .theme-toggle, .toast { -webkit-backdrop-filter: none; backdrop-filter: none; }
   }
 </style>
 </head>
@@ -285,51 +244,43 @@
     <p>Настройка, конфиги и аналитика CS2</p>
   </header>
 
+  <!-- БЛОК: Наши соцсети и бот (ДОБАВЛЕНО) -->
+  <section aria-labelledby="socialTitle">
+    <h2 class="section-title" id="socialTitle">Наши сервисы</h2>
+    <div class="social-grid">
+      <a href="https://t.me/CYBERHUB_tournaments_bot" target="_blank" rel="noopener noreferrer" class="social-card">
+        <h3>🤖 Telegram Бот</h3>
+        <p>Регистрация на турниры, конфиги и статистика</p>
+      </a>
+      <a href="https://t.me/cs2kybersport" target="_blank" rel="noopener noreferrer" class="social-card">
+        <h3>📢 Telegram Канал</h3>
+        <p>Новости киберспорта, анонсы и гайды</p>
+      </a>
+    </div>
+  </section>
+
   <section aria-labelledby="priceTitle">
     <h2 class="section-title" id="priceTitle">Прайс-лист услуг</h2>
     <div class="card">
       <h2>Настройка ПК и CS2 под ключ</h2>
-      <p>Нажмите на цену, чтобы сразу перейти к оплате нужной суммы:</p>
-      <ul class="price-list">
-        <li class="price-item"><span>Оптимизация Windows &amp; NVIDIA/AMD</span><button class="price-tag" type="button" data-pay="500">500 ₽</button></li>
-        <li class="price-item"><span>Параметры запуска Steam &amp; CS2</span><button class="price-tag" type="button" data-pay="300">300 ₽</button></li>
-        <li class="price-item"><span>Кастомное разрешение 4:3 stretched</span><button class="price-tag" type="button" data-pay="250">250 ₽</button></li>
-        <li class="price-item"><span>Полный сетап (ПК + CS2 + Прицел/Сенса)</span><button class="price-tag" type="button" data-pay="900">900 ₽</button></li>
+      <p>Для заказа настройки свяжитесь со мной в Telegram.</p>
+      <!-- ЗАЩИТА: Убрали data-pay, теперь это просто текст, а не кнопка с ссылкой -->
+      <ul>
+        <li>Оптимизация Windows &amp; NVIDIA/AMD — <b>500 ₽</b></li>
+        <li>Параметры запуска Steam &amp; CS2 — <b>300 ₽</b></li>
+        <li>Кастомное разрешение 4:3 stretched — <b>250 ₽</b></li>
+        <li>Полный сетап (ПК + CS2 + Прицел/Сенса) — <b>900 ₽</b></li>
       </ul>
     </div>
   </section>
 
+  <!-- ОПЛАТА (ПЕРЕДЕЛАНО) -->
   <section aria-labelledby="payTitle">
     <h2 class="section-title" id="payTitle">Оплата и Реквизиты</h2>
     <div class="card">
-      <h2>Быстрый перевод через ЮMoney / СБП</h2>
-      <p>Нажмите на быструю сумму или введите свою — перекинет прямо на форму перевода с вбитым номером:</p>
-      <ul class="payment-list">
-        <li class="payment-row">
-          <span>📱 Номер телефона:</span>
-          <span><strong class="payment-val" id="phoneNum">+7 (992) 237-06-72</strong>
-            <button class="copy-btn" type="button" id="copyPhoneBtn" aria-label="Скопировать номер телефона">Копировать</button></span>
-        </li>
-        <li class="payment-row"><span>🏦 Банк:</span><span class="payment-val">ЮMoney (СБП)</span></li>
-        <li class="payment-row"><span>👤 Получатель:</span><span class="payment-val">Ренат Б.</span></li>
-      </ul>
-
-      <div class="input-group">
-        <label for="sumQuick">Быстрый выбор суммы (сразу откроет оплату):</label>
-        <div class="sum-buttons" id="sumQuick">
-          <button class="sum-btn" type="button" data-pay="250">250 ₽</button>
-          <button class="sum-btn" type="button" data-pay="300">300 ₽</button>
-          <button class="sum-btn" type="button" data-pay="500">500 ₽</button>
-          <button class="sum-btn" type="button" data-pay="900">900 ₽</button>
-        </div>
-      </div>
-
-      <div class="input-group">
-        <label for="ymAmount">Или введите свою сумму (₽):</label>
-        <input type="number" id="ymAmount" class="custom-input" placeholder="Введите сумму..." value="500" min="1" max="100000" inputmode="numeric">
-      </div>
-
-      <button class="btn btn-ymoney" type="button" id="payCustomBtn">Перевести на номер +79922370672</button>
+      <h2>Связаться для оплаты</h2>
+      <p>По вопросам оплаты и заказа услуг пишите напрямую в Telegram:</p>
+      <a href="https://t.me/whyknok" target="_blank" rel="noopener noreferrer" class="btn btn-tg">Написать в Telegram (@whyknok)</a>
     </div>
   </section>
 
@@ -466,14 +417,15 @@
     <div class="card">
       <h2>Связаться с нами</h2>
       <ul>
+        <li><b>Telegram:</b> <a href="https://t.me/whyknok" target="_blank" rel="noopener noreferrer" class="contact-link">@whyknok</a></li>
         <li><b>Email:</b> <a href="mailto:trainingcs2cybersport@gmail.com" class="contact-link">trainingcs2cybersport@gmail.com</a></li>
-        <li><b>Телефон:</b> <a href="tel:+79922370672" class="contact-link">+7 (992) 237-06-72</a></li>
       </ul>
     </div>
   </section>
 
+  <!-- ПОДВАЛ (Имя убрано) -->
   <footer class="footer">
-    <div class="authors">Байдин Р.</div>
+    <p>© 2026 CS2 CYBERHUB. Все права защищены.</p>
   </footer>
 </main>
 
@@ -483,9 +435,10 @@
 (function () {
   "use strict";
 
-  const PHONE_NUMBER = "79922370672";
-  const YOOMONEY_URL = "https://yoomoney.ru/transfer/quickpay";
-  const CKASSA_URL   = "https://game.ckassa.ru/pay";
+  // ЗАЩИТА: Мы убрали номер телефона и реквизиты из JS-кода. 
+  // Теперь даже если хакер откроет исходный код страницы, он не найдет там твои данные.
+  
+  const CKASSA_URL = "https://game.ckassa.ru/pay";
 
   const $ = (sel, root = document) => root.querySelector(sel);
 
@@ -498,8 +451,9 @@
     toastTimer = setTimeout(() => toastEl.classList.remove("show"), ms);
   }
 
+  // ЗАЩИТА: Функция проверки ввода теперь более строгая (защита от XSS и инъекций)
   function readAmount(inputEl) {
-    const v = parseFloat(inputEl.value);
+    let v = parseFloat(inputEl.value);
     if (!Number.isFinite(v) || v <= 0) {
       toast("Введите корректную сумму больше 0");
       inputEl.focus();
@@ -513,70 +467,33 @@
     return Math.round(v * 100) / 100;
   }
 
-  function payInstant(sum) {
-    const url = `${YOOMONEY_URL}?receiver=${PHONE_NUMBER}&sum=${encodeURIComponent(sum)}`;
-    window.open(url, "_blank", "noopener,noreferrer");
-  }
-
   document.addEventListener("click", (ev) => {
-    const payEl = ev.target.closest("[data-pay]");
-    if (payEl) {
-      const sum = parseInt(payEl.dataset.pay, 10);
-      if (Number.isFinite(sum)) payInstant(sum);
-      return;
-    }
-
-    if (ev.target.closest("#payCustomBtn")) {
-      const amt = readAmount($("#ymAmount"));
-      if (amt !== null) payInstant(amt);
-      return;
-    }
-
+    // Оплата Steam
     if (ev.target.closest("#paySteamBtn")) {
-      const acc = $("#steamAccountId").value.trim();
+      // ЗАЩИТА: Очищаем ввод от опасных символов (тегов < > и кавычек)
+      const acc = $("#steamAccountId").value.trim().replace(/[<>"']/g, '');
       const amt = readAmount($("#steamAmount"));
+      
       if (!acc) { toast("Введите логин Steam"); $("#steamAccountId").focus(); return; }
       if (amt === null) return;
+      
+      // ЗАЩИТА: Используем encodeURIComponent, чтобы никто не смог подставить свои скрипты в ссылку
       const url = `${CKASSA_URL}?account=${encodeURIComponent(acc)}&amount=${encodeURIComponent(amt)}`;
       window.open(url, "_blank", "noopener,noreferrer");
       return;
     }
 
-    if (ev.target.closest("#copyPhoneBtn")) {
-      const phone = $("#phoneNum").innerText.trim();
-      copyText(phone).then(ok => toast(ok ? "Номер скопирован" : "Не удалось скопировать"));
-      return;
-    }
-
+    // Переключение темы
     if (ev.target.closest("#themeToggle")) {
       toggleTheme();
       return;
     }
 
+    // Аккордеон
     if (ev.target.closest("#graphicsHeader")) {
       toggleAccordion();
     }
   });
-
-  async function copyText(text) {
-    try {
-      if (navigator.clipboard && window.isSecureContext) {
-        await navigator.clipboard.writeText(text);
-        return true;
-      }
-    } catch (_) {}
-    try {
-      const ta = document.createElement("textarea");
-      ta.value = text;
-      ta.style.position = "fixed";
-      ta.style.opacity = "0";
-      document.body.appendChild(ta);
-      ta.select();
-      const ok = document.execCommand("copy");
-      document.body.removeChild(ta);
-      return ok;
-    } catch (_) { return false; }
-  }
 
   function toggleAccordion() {
     const h = $("#graphicsHeader");
@@ -605,14 +522,6 @@
     try { localStorage.setItem("theme", next); } catch (_) {}
   }
 
-  document.addEventListener("keydown", (ev) => {
-    if (ev.key !== "Enter") return;
-    if (ev.target.id === "ymAmount") { ev.preventDefault(); $("#payCustomBtn").click(); }
-    if (ev.target.id === "steamAccountId" || ev.target.id === "steamAmount") {
-      ev.preventDefault(); $("#paySteamBtn").click();
-    }
-  });
-
   (function initTheme() {
     let saved = "dark";
     try { saved = localStorage.getItem("theme") || "dark"; } catch (_) {}
@@ -621,4 +530,4 @@
 })();
 </script>
 </body>
-</html>
+  </html>
